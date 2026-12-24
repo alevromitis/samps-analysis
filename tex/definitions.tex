@@ -1,0 +1,40 @@
+%% I
+\section*{Definitions}
+Unless a statement says otherwise, sequences are indexed by $n=0,1,2,\dots$ and all numbers are real. A function on a set $X\subseteq\mathbb{R}$ is only looked at on $X$; limits and derivatives are taken within $X$.
+\begin{description}
+\item[Natural numbers in $\mathbb{R}$.] A set $E\subseteq\mathbb{R}$ is \emph{inductive} if $1\in E$ and $x+1\in E$ for every $x\in E$. In Chapter 1, $\mathbb{N}=\{1,2,3,\dots\}$ is the intersection of all inductive sets, $\mathbb{Z}=\mathbb{N}\cup\{0\}\cup(-\mathbb{N})$, and $\mathbb{Q}$ is the set of all $m/n$ with $m\in\mathbb{Z}$, $n\in\mathbb{N}$.
+\item[Limit of a sequence.] $a_n\to l$ if for every $\varepsilon>0$ there is $N$ with $|a_n-l|<\varepsilon$ for all $n\ge N$. $a_n\to+\infty$ if for every $M$ there is $N$ with $a_n>M$ for all $n\ge N$, and $a_n\to-\infty$ if for every $M$ there is $N$ with $a_n<M$ for all $n\ge N$.
+\item[Bounded and Cauchy sequences.] $(a_n)$ is bounded if $|a_n|\le K$ for some $K$ and all $n$. It is a Cauchy sequence if for every $\varepsilon>0$ there is $N$ with $|a_m-a_n|<\varepsilon$ for all $m,n\ge N$.
+\item[Accumulation point.] $x_0$ is an accumulation point of $X$ if for every $\delta>0$ there is $x\in X$, $x\ne x_0$, with $|x-x_0|<\delta$.
+\item[Continuity.] $f$ is continuous at $x_0$ as a function on $X$ if for every $\varepsilon>0$ there is $\delta>0$ with $|f(x)-f(x_0)|<\varepsilon$ for all $x\in X$ with $|x-x_0|<\delta$. It is continuous on $X$ if this holds at every $x_0\in X$, and uniformly continuous on $X$ if for every $\varepsilon>0$ there is $\delta>0$ with $|f(x)-f(y)|<\varepsilon$ for all $x,y\in X$ with $|x-y|<\delta$.
+\item[Limit of a function.] $\lim_{x\to x_0}f(x)=L$ within $X$ if for every $\varepsilon>0$ there is $\delta>0$ with $|f(x)-L|<\varepsilon$ for all $x\in X$, $x\ne x_0$, with $|x-x_0|<\delta$.
+\item[Derivative.] $f$ has the derivative $d$ at $x_0$ as a function on $I$ if $\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=d$ within $I$. At an end point of $I$ this is a one-sided derivative.
+\item[Interval.] $I$ is an interval if $x\le z\le y$ and $x,y\in I$ imply $z\in I$.
+\item[Extended limits.] For $\varepsilon>0$ the points near $r\in\mathbb{R}$ are those with $|x-r|<\varepsilon$, near $+\infty$ those with $x>1/\varepsilon$, near $-\infty$ those with $x<-1/\varepsilon$. For $p,L\in\mathbb{R}\cup\{\pm\infty\}$, $\lim_{x\to p}f(x)=L$ within $X$ if for every $\varepsilon>0$ there is $\delta>0$ such that $f(x)$ is $\varepsilon$-near $L$ for all $x\in X$, $x\neq p$, that are $\delta$-near $p$; the same for sequences.
+\item[Partition.] A partition $P$ of $[a,b]$ is a finite set of points of $[a,b]$ that contains $a$ and $b$. For $x\in P$, $x\ne b$, the next point is $x^+=\min\{y\in P: y>x\}$. The mesh of $P$ is at most $\delta$ if $x^+-x\le\delta$ for all $x\in P\setminus\{b\}$.
+\item[Darboux sums and the integral.] For bounded $f$ on $[a,b]$,
+\[L(f,P)=\sum_{x\in P\setminus\{b\}}\inf_{[x,x^+]}f\cdot(x^+-x),\qquad U(f,P)=\sum_{x\in P\setminus\{b\}}\sup_{[x,x^+]}f\cdot(x^+-x).\]
+The lower integral is $\sup_P L(f,P)$ and the upper integral is $\inf_P U(f,P)$. $f$ is integrable on $[a,b]$ if it is bounded there and the two are equal; the common value is $\int_a^b f$. In the Lean files the integral sign always denotes the lower integral, which is the integral whenever $f$ is integrable; the same holds for double integrals.
+\item[Riemann sums.] For points $t_x\in[x,x^+]$ the Riemann sum is $\sum_{x\in P\setminus\{b\}}f(t_x)(x^+-x)$.
+\end{description}
+%% II
+\section*{Definitions}
+\begin{description}
+\item[Series.] $\sum a_n=s$ means $\sum_{k<n}a_k\to s$. The series converges if it has a sum, and converges absolutely if $\sum|a_n|$ converges.
+\item[Uniform convergence.] $F_n\to f$ uniformly on $S$ if for every $\varepsilon>0$ there is $N$ with $|F_n(x)-f(x)|<\varepsilon$ for all $n\ge N$ and all $x\in S$.
+\item[Improper integrals.] $\int_a^\infty f=l$ if $f$ is integrable on $[a,b]$ for every $b\ge a$ and for every $\varepsilon>0$ there is $B\ge a$ with $\left|\int_a^b f-l\right|<\varepsilon$ for all $b\ge B$. For a singularity at $a$, $\int_a^b f=l$ means the same with $\int_c^b f$ and $c\to a$, $c>a$.
+\item[Euclidean space.] $\|x\|$ is the Euclidean norm on $\mathbb{R}^n$, $x\cdot y=\sum_i x_iy_i$, and $e_i$ is the $i$-th unit vector. $x_k\to l$ if for every $\varepsilon>0$ there is $N$ with $\|x_k-l\|<\varepsilon$ for all $k\ge N$.
+\item[Sets.] $U\subseteq\mathbb{R}^n$ is open if for every $x\in U$ there is $r>0$ such that $\|y-x\|<r$ implies $y\in U$. A set is closed if its complement is open, bounded if $\|x\|\le K$ on it for some $K$, and convex if it contains the segment between any two of its points. $x_0$ is an accumulation point of $S$ if every ball around $x_0$ contains a point of $S$ other than $x_0$.
+\item[Limits and continuity.] These are defined with $\varepsilon$ and $\delta$ as in one variable, with norms in place of absolute values. A function $g(x,y)$ of two arguments is continuous at $(a,b)$ if for every $\varepsilon>0$ there is $\delta>0$ such that $\|x-a\|<\delta$ and $|y-b|<\delta$ imply $|g(x,y)-g(a,b)|<\varepsilon$.
+\item[Derivatives.] The directional derivative of $f$ at $x$ along $v$ is the derivative of $t\mapsto f(x+tv)$ at $0$; the partial derivative $\partial_i f(x)$ is the one along $e_i$. $f$ is differentiable at $x$ with gradient $g$ if for every $\varepsilon>0$ there is $\delta>0$ with $|f(x+h)-f(x)-g\cdot h|\le\varepsilon\|h\|$ for all $\|h\|<\delta$. A map into $\mathbb{R}^m$ is differentiable if its components are; their gradients are the rows of the Jacobian matrix.
+\end{description}
+%% III
+\section*{Definitions}
+\begin{description}
+\item[Double and triple integrals.] For partitions $P$ of $[a,b]$ and $Q$ of $[c,d]$, the lower and upper sums of a bounded $f$ on $[a,b]\times[c,d]$ are the sums of $\inf f$ and $\sup f$ over the rectangles $[x,x^+]\times[y,y^+]$ times their areas. $f$ is integrable if the supremum of the lower sums equals the infimum of the upper sums; this number is $\iint f$. The triple integral of $f$ over a box is the number $I$ that lies between all lower and all upper sums, where these come arbitrarily close to each other.
+\item[Integrals over a region.] For a region $D$ inside a rectangle or box, $f$ is replaced by $0$ outside $D$.
+\item[Continuously differentiable functions.] A function on an open set $U$ is $C^1$ if its partial derivatives exist at every point of $U$ and are continuous there, and $C^2$ if the partial derivatives are $C^1$ as well.
+\item[Curves.] A curve in $U$ is a map $t\mapsto(X(t),Y(t))\in U$, $t\in[\alpha,\beta]$, with continuous derivatives; the same in space. The line integral of the first kind of $f$ is $\int_\alpha^\beta f(X,Y)\sqrt{X'^2+Y'^2}\,dt$, and that of the second kind is $\int P\,dx+Q\,dy=\int_\alpha^\beta(P(X,Y)X'+Q(X,Y)Y')\,dt$.
+\item[Surfaces.] A surface is a map $S=(X,Y,Z)$ on $[a,b]\times[c,d]$ with partial derivatives $S_u,S_v$. The surface integral of the first kind of $f$ is $\iint f(S)\,\|S_u\times S_v\|\,du\,dv$, and the flux of $F=(A,B,C)$ is $\iint F(S)\cdot(S_u\times S_v)\,du\,dv$.
+\item[Curl and divergence.] For $F=(A,B,C)$, $\operatorname{curl}F=(C_y-B_z,\;A_z-C_x,\;B_x-A_y)$ and $\operatorname{div}F=A_x+B_y+C_z$.
+\end{description}

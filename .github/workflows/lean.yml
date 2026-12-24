@@ -1,0 +1,17 @@
+name: Lean
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+      - name: Every theorem rests on Lean's three standard axioms only
+        run: |
+          lake env lean Audit.lean | tee axioms.txt
+          test "$(grep -c "^'" axioms.txt)" = "$(grep -c '^#print' Audit.lean)"
+          tr '\n' ' ' < axioms.txt | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u > used.txt
+          printf 'Classical.choice\nQuot.sound\npropext\n' > allowed.txt
+          test -z "$(comm -23 <(LC_ALL=C sort used.txt) <(LC_ALL=C sort allowed.txt))"
